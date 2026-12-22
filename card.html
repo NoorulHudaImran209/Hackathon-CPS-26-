@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Medical card | Sehat Saathi</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tools.css">
+</head>
+<body class="card-page">
+  <!-- Shared header, language toggle, SOS button, and footer disclaimer are injected by js/ui.js -->
+  <main>
+    <h1 data-i="cdTitle">Medical card</h1>
+    <p data-i="cdWarn"></p>
+
+    <div id="fields" class="fields"></div>
+
+    <datalist id="blood-groups">
+      <option value="A+"></option>
+      <option value="A-"></option>
+      <option value="B+"></option>
+      <option value="B-"></option>
+      <option value="AB+"></option>
+      <option value="AB-"></option>
+      <option value="O+"></option>
+      <option value="O-"></option>
+      <option value="Unknown"></option>
+    </datalist>
+
+    <div class="row">
+      <button type="button" class="chip" id="make" data-i="cdMake">Make my QR</button>
+      <button type="button" class="chip" id="print" data-i="cdPrint" hidden>Print card</button>
+      <button type="button" class="chip chip-danger" id="clear" data-i="cdClear">Clear saved card</button>
+    </div>
+
+    <p id="err" class="err" role="alert"></p>
+    <p id="status" class="info-note" role="status" hidden></p>
+    <div id="density-warn" class="note" hidden></div>
+
+    <div id="out" class="card printcard" hidden>
+      <h2 class="printcard-title" data-i="cdCardTitle">Sehat Saathi — Medical Card</h2>
+      <div id="qr"></div>
+      <pre id="text" dir="auto"></pre>
+      <p class="printcard-note" data-i="cdCardNote"></p>
+    </div>
+  </main>
+
+  <!-- Vendored locally so QR generation works fully offline -->
+  <script src="vendor/qrcode.js"></script>
+  <script type="module" src="js/card.js"></script>
+</body>
+</html>

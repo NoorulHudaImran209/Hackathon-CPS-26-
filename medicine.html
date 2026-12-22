@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Medicine check | Sehat Saathi</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tools.css">
+</head>
+<body class="medicine-page">
+  <!-- Shared header, language toggle, SOS button, and footer disclaimer are injected by js/ui.js -->
+  <main>
+    <h1 data-i="mdTitle">Medicine check</h1>
+    <p data-i="mdLead">Add the medicines you are taking (two or more).</p>
+    <p class="info-note" data-i="mdInfo"></p>
+
+    <div class="row">
+      <label class="sr-only" for="name" data-i="ph">Medicine name</label>
+      <input id="name" type="text" list="brands" autocomplete="off">
+      <datalist id="brands"></datalist>
+      <button type="button" class="chip" id="add" data-i="mdAdd">Add</button>
+    </div>
+
+    <div id="suggestions" aria-live="polite"></div>
+
+    <p class="med-list-label" data-i="mdQuick"></p>
+    <div id="quick" class="row med-picks"></div>
+
+    <p id="picked-label" class="med-list-label" data-i="mdPicked" hidden></p>
+    <div id="picked" class="row"></div>
+
+    <p id="load-err" class="err" role="alert"></p>
+    <div id="result" aria-live="polite"></div>
+
+    <section class="card">
+      <h2 data-i="mdReal">Is the medicine genuine?</h2>
+      <p data-i="mdRealHow"></p>
+      <div class="row drap-links">
+        <a class="chip" href="https://drugtrace.dra.gov.pk/" target="_blank" rel="noopener noreferrer" data-i="mdSite"></a>
+        <a class="chip" href="https://play.google.com/store/apps/details?id=com.nitb.drap" target="_blank" rel="noopener noreferrer" data-i="mdPlay"></a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/medicine.js"></script>
+</body>
+</html>
