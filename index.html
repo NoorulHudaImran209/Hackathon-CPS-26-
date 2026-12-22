@@ -39,17 +39,11 @@ const IC = [ // one icon per feature, same order as the text in i18n.js
   s('<circle cx="12" cy="5" r="2.500"/><path d="M12 8v6M12 14l-4 7M12 14l4 7M6 11l6-3 6 3"/>'),
   s('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M17 21h3"/>')
 ];
-const LINKS = {
-  0: "communicate.html",
-  1: "emergency.html",
-  2: "records.html",
-  3: "communicate.html",
-  4: "medicine.html",
-  6: "card.html"
-};
+// Which feature cards already have a page. Add medicine.html and card.html here when Stage 6 is added.
+const LINK = ["communicate.html", "emergency.html", "records.html", "communicate.html", null, "physio.html", null];
 function paint() {
   document.getElementById("features").innerHTML = t("f").map((f, i) =>
-    (LINKS[i] ? `<a class="card" href="${LINKS[i]}" style="text-decoration:none"><div class="ico">${IC[i]}</div><h3>${f[0]}</h3><p>${f[1]}</p><span class="badge">${t("ready")}</span></a>` : `<article class="card"><div class="ico">${IC[i]}</div><h3>${f[0]}</h3><p>${f[1]}</p><span class="badge">${t("soon")}</span></article>`)).join("");
+    (LINK[i] ? `<a class="card" href="${LINK[i]}" style="text-decoration:none"><div class="ico">${IC[i]}</div><h3>${f[0]}</h3><p>${f[1]}</p><span class="badge">${t("ready")}</span></a>` : `<article class="card"><div class="ico">${IC[i]}</div><h3>${f[0]}</h3><p>${f[1]}</p><span class="badge">${t("soon")}</span></article>`)).join("");
 }
 paint(); document.addEventListener("langchange", paint);
 </script>
