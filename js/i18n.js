@@ -8,7 +8,7 @@ export const S = {
     save: "Save", close: "Close", num: "Phone number",
     note: "Calls need a mobile signal. Sehat Saathi supports communication and first aid. It does not diagnose and does not replace a doctor.",
     soon: "Coming next", ready: "Open", theme: "Switch light/dark theme", lang: "اردو",
-    f: [["Ishara Samjho", "Gestures and signs become text and pictures. You confirm first."],
+    f: [["Sign Detection", "Gestures and signs become text and pictures. You confirm first."],
         ["Emergency guide", "Step-by-step first aid in text and voice, offline."],
         ["Medical records", "Photos of reports in one timeline, oldest to newest."],
         ["Doctor to patient", "Ready questions in large text and pictures."],
