@@ -41,7 +41,7 @@ const IC = [ // one icon per feature, same order as the text in i18n.js
 ];
 function paint() {
   document.getElementById("features").innerHTML = t("f").map((f, i) =>
-    `<article class="card"><div class="ico">${IC[i]}</div><h3>${f[0]}</h3><p>${f[1]}</p><span class="badge">${t("soon")}</span></article>`).join("");
+    (i === 1 ? `<a class="card" href="emergency.html" style="text-decoration:none"><div class="ico">${IC[i]}</div><h3>${f[0]}</h3><p>${f[1]}</p><span class="badge">${t("ready")}</span></a>` : `<article class="card"><div class="ico">${IC[i]}</div><h3>${f[0]}</h3><p>${f[1]}</p><span class="badge">${t("soon")}</span></article>`)).join("");
 }
 paint(); document.addEventListener("langchange", paint);
 </script>
