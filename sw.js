@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION whenever any cached file changes.
-const VERSION = "sehat-v3";
+const VERSION = "sehat-v4";
 const FILES = ["./", "index.html", "emergency.html", "records.html", "css/records.css", "js/records.js", "js/db.js", "data/emergencies.json", "css/emergency.css", "js/emergency.js", "manifest.json", "assets/icon.svg", "css/style.css", "js/i18n.js", "js/ui.js",
   "vendor/fonts/display.woff2", "vendor/fonts/body-400.woff2", "vendor/fonts/body-700.woff2", "vendor/fonts/urdu.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
