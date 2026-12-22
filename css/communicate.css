@@ -7,10 +7,10 @@ section h2,.msg h2{font-size:1.35rem;margin-bottom:14px}
 .tile span{font-size:2.8rem;line-height:1.3}
 .tile:hover,.lv:hover{border-color:var(--neon);box-shadow:var(--glow)}
 .tile:active,.lv:active{transform:scale(.93)}
-#body{display:block;width:100%;max-width:340px;margin:auto}
-#body g{fill:var(--bg2);stroke:var(--accent);stroke-width:2.5;cursor:pointer;transition:fill .2s}
-#body g:hover,#body g:focus-visible{fill:color-mix(in srgb,var(--neon) 40%,var(--bg2));outline:none;stroke-width:4}
-#body g.on{fill:var(--neon2);stroke:var(--neon2);filter:drop-shadow(0 0 8px var(--neon2))}
+.bodymap{display:block;width:100%;max-width:340px;margin:auto}
+.bodymap g{fill:var(--bg2);stroke:var(--accent);stroke-width:2.5;cursor:pointer;transition:fill .2s}
+.bodymap g:hover,.bodymap g:focus-visible{fill:color-mix(in srgb,var(--neon) 40%,var(--bg2));outline:none;stroke-width:4}
+.bodymap g.on{fill:var(--neon2);stroke:var(--neon2);filter:drop-shadow(0 0 8px var(--neon2))}
 #backLabel{text-align:center;color:var(--muted);font-size:.9rem}
 .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .lv span{font-size:1.8rem}
@@ -38,3 +38,12 @@ small{display:block;color:var(--muted)}
 progress{width:100%;max-width:480px;height:14px;accent-color:var(--neon2)}
 [data-mode][aria-pressed=true]{background:var(--neon);color:#04211a;border-color:var(--neon)}
 [hidden]{display:none!important}
+#tabs{margin-bottom:24px}
+[data-tab][aria-pressed=true]{background:var(--neon);color:#04211a;border-color:var(--neon)}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:24px}
+#custom{flex:1;min-width:200px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}
+#qDlg{max-width:760px;width:94vw;text-align:center}
+#qText h2{font-size:clamp(1.6rem,5vw,2.8rem);margin:8px 0 16px;line-height:1.7}
+.qicon{font-size:4rem;animation:pop .35s ease-out}
+#answers{margin:18px 0}
+#answers .tile{font-size:1.4rem;min-height:80px;justify-content:center}
