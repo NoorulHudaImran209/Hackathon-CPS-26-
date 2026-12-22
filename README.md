@@ -26,10 +26,10 @@ A bilingual (English/Urdu) web app that helps a patient communicate with a docto
 | Feature | What it does | Status |
 | :--- | :--- | :--- |
 | **Home, language toggle, SOS** | English/Urdu, one-tap call to Rescue 1122 | Done |
-| **Ishara Samjho** | Simple gestures and 5 PSL signs (beta) shown as text and pictures; patient confirms | Planned |
+| **Sign Detection** | Simple gestures and 5 PSL signs (beta) shown as text and pictures; patient confirms | Done |
 | **Emergency guide** | Step-by-step first aid in text and voice, works offline | Done |
 | **Medical records** | Photos of reports and prescriptions, oldest to newest, text read from printed reports | Done |
-| **Doctor to patient** | Ready questions as large text and pictures | Planned |
+| **Doctor to patient** | Ready questions as large text and pictures | Done |
 | **Medicine check** | Warns when two of 10 listed medicines share an ingredient; points to DRAP's Mehfooz Dawa app for authenticity | Planned |
 | **Physiotherapy** | Camera counts reps and checks angle for two gentle seated arm exercises; a physiotherapist sets the targets | Planned |
 | **Medical card** | QR with blood group and allergies | Planned |
