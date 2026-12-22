@@ -11,8 +11,10 @@
 <main>
 <h1 data-i="cTitle"></h1>
 <p class="lead" data-i="cLead"></p>
+<div class="row" id="tabs"><button class="chip" data-tab="patient" aria-pressed="true" data-i="tabP"></button><button class="chip" data-tab="doctor" aria-pressed="false" data-i="tabD"></button></div>
 <div class="work">
 <div>
+<div id="patient">
   <section class="cam"><h2 data-i="camT"></h2><p data-i="camWhy"></p>
     <div class="row"><button class="chip" id="camOn" data-i="camOn"></button><button class="chip" id="camOff" data-i="camOff" hidden></button></div>
     <div id="camBox" hidden>
@@ -23,7 +25,7 @@
   </section>
   <section><h2 data-i="board"></h2><div id="board" class="board"></div></section>
   <section><h2 data-i="where"></h2>
-    <svg id="body" viewBox="0 0 300 380" role="group">
+    <svg id="body" class="bodymap" viewBox="0 0 300 380" role="group">
       <g data-part="head"><circle cx="110" cy="45" r="32"/></g>
       <g data-part="throat"><rect x="96" y="79" width="28" height="22" rx="6"/></g>
       <g data-part="chest"><rect x="70" y="103" width="80" height="55" rx="16"/></g>
@@ -36,6 +38,12 @@
   </section>
   <section><h2 data-i="level"></h2><div id="levels" class="levels"></div></section>
 </div>
+<div id="doctor" hidden>
+  <p data-i="dLead"></p><div id="questions" class="qs"></div>
+  <label for="custom" data-i="customL"></label>
+  <div class="row"><input id="custom" dir="auto" maxlength="160"><button class="chip" id="customShow" data-i="customB"></button></div>
+</div>
+</div>
 <aside class="card msg" aria-live="polite">
   <h2 data-i="msg"></h2><div id="message"></div>
   <div class="row"><button class="chip" id="show" data-i="show"></button><button class="chip" id="clear" data-i="clear"></button></div>
@@ -44,8 +52,10 @@
 </main>
 <dialog id="confirm" aria-labelledby="q"><p id="q" data-i="mean"></p><div id="preview" class="preview"></div>
   <div class="row"><button class="big yes" id="yes" data-i="yes"></button><button class="big no" id="no" data-i="no"></button></div></dialog>
+<dialog id="qDlg" aria-labelledby="qText"><div id="qText"></div><button class="chip" id="speak" data-i="speak"></button><div id="answers"></div><button class="chip" id="qClose" data-i="close"></button></dialog>
 <dialog id="full"><div id="fullBody"></div><button class="chip" id="fullClose" data-i="close"></button></dialog>
 <script type="module" src="js/communicate.js"></script>
 <script type="module" src="js/gestures.js"></script>
+<script type="module" src="js/doctor.js"></script>
 </body>
 </html>
