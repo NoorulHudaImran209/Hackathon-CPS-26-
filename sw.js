@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION whenever any cached file changes.
-const VERSION = "sehat-v4";
+const VERSION = "sehat-v5";
 const MP = "vendor/mediapipe/";
 const FILES = [
   "./",
