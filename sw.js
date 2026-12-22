@@ -1,6 +1,6 @@
 // Offline support. App files: network first, so new uploads show without any manual reset.
 // Big library files in /vendor: cache first. Change VENDOR only when a vendor file changes.
-const APP = "sehat-app-v6", VENDOR = "sehat-vendor-v1";
+const APP = "sehat-app-v8", VENDOR = "sehat-vendor-v1";
 const PAGES = ["./", "index.html", "emergency.html", "records.html", "communicate.html", "physio.html", "css/physio.css", "js/physio.js", "js/physio-rules.js", "manifest.json", "assets/icon.svg",
   "css/style.css", "css/emergency.css", "css/records.css", "css/communicate.css", "data/emergencies.json", "data/signs.json", "js/signs.js", "js/sign-match.js",
   "js/i18n.js", "js/ui.js", "js/art.js", "js/emergency.js", "js/records.js", "js/db.js",
