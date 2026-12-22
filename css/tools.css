@@ -1,0 +1,291 @@
+/* Styles for Stage 6 tools: medicine check and medical card.
+ * Uses CSS variables from style.css with safe fallbacks to the prompt palette
+ * so these pages stay readable in both light and dark themes.
+ */
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.row input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+/* Keep checkboxes/radios compact; only text inputs and textareas stretch to 44px height */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea {
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--ink, #12232b);
+  background: var(--bg2, #ffffff);
+  border: 2px solid var(--line, #cbd5e1);
+  border-radius: 12px;
+  padding: 10px 12px;
+  min-height: 44px;
+  width: 100%;
+}
+
+/* Clear keyboard focus outline for accessibility */
+input:focus-visible,
+textarea:focus-visible,
+.chip:focus-visible,
+button:focus-visible,
+a.chip:focus-visible {
+  outline: 3px solid var(--neon, #0f766e);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Quick-select chips and action buttons maintain >= 44px touch target */
+.chip {
+  min-height: 44px;
+}
+
+.chip.selected {
+  border-color: var(--neon, #0f766e);
+  font-weight: 700;
+}
+
+.chip-danger {
+  border-color: var(--neon2, #c62828);
+}
+
+.med-picks {
+  margin: 10px 0 18px;
+}
+
+.med-list-label {
+  margin: 12px 0 6px;
+  font-weight: 700;
+}
+
+.chip-picked {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 14px;
+  padding: 8px 14px;
+  text-align: start;
+}
+
+.picked-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.picked-meta {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* Medical card form layout */
+.fields {
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+  margin-top: 14px;
+}
+
+.field-group {
+  display: grid;
+  gap: 6px;
+}
+
+.field-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field-head label {
+  font-weight: 700;
+}
+
+.include-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.include-toggle input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--neon, #0f766e);
+  cursor: pointer;
+}
+
+/* Alert and informational note boxes */
+.note {
+  box-sizing: border-box;
+  border: 2px solid var(--neon, #0f766e);
+  border-radius: var(--r, 12px);
+  padding: 12px 18px;
+  margin: 12px 0;
+  background: var(--bg2, #ffffff);
+}
+
+.note p {
+  margin: 6px 0 0;
+}
+
+.note.bad {
+  border-color: var(--neon2, #c62828);
+  box-shadow: 0 0 16px rgba(198, 40, 40, 0.28);
+}
+
+.info-note {
+  font-size: 0.95rem;
+  margin: 8px 0 14px;
+}
+
+.err {
+  color: var(--neon2, #c62828);
+  font-weight: 700;
+  min-height: 1.25em;
+  margin: 8px 0;
+}
+
+.drap-links {
+  margin-top: 12px;
+}
+
+/* Printable medical card (always black-on-white so QR scans reliably even in dark mode) */
+.printcard {
+  box-sizing: border-box;
+  max-width: 420px;
+  margin-top: 20px;
+  padding: 18px;
+  background: #ffffff;
+  color: #12232b;
+  border: 2px solid var(--line, #12232b);
+  border-radius: var(--r, 12px);
+}
+
+.printcard:hover {
+  transform: none;
+}
+
+.printcard-title {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  text-align: center;
+  color: #12232b;
+}
+
+#qr {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* Explicit size prevents scalable SVGs from collapsing or blowing up on print */
+#qr svg {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  background: #ffffff;
+}
+
+.printcard pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.65;
+  margin: 0;
+  color: #12232b;
+}
+
+.printcard-note {
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid #cbd5e1;
+  font-size: 0.85rem;
+  color: #334155;
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .printcard,
+  .chip,
+  .note {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .sos,
+  .sos-bar,
+  #sos,
+  .bg-glow {
+    display: none !important;
+  }
+
+  /* Hide form controls only on the medical card page, not on medicine.html */
+  body.card-page h1,
+  body.card-page h1 + p,
+  body.card-page .fields,
+  body.card-page .row,
+  body.card-page #err,
+  body.card-page #density-warn {
+    display: none !important;
+  }
+
+  body,
+  main {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  body.card-page .printcard {
+    max-width: 380px;
+    margin: 16px auto;
+    border: 2px solid #000000;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.card-page #qr svg {
+    width: 240px;
+    height: 240px;
+    max-width: 240px;
+  }
+}
