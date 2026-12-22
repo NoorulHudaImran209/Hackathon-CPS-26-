@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ishara Samjho | Sehat Saathi</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/communicate.css">
+</head>
+<body>
+<main>
+<h1 data-i="cTitle"></h1>
+<p class="lead" data-i="cLead"></p>
+<div class="work">
+<div>
+  <section class="cam"><h2 data-i="camT"></h2><p data-i="camWhy"></p>
+    <div class="row"><button class="chip" id="camOn" data-i="camOn"></button><button class="chip" id="camOff" data-i="camOff" hidden></button></div>
+    <div id="camBox" hidden>
+      <div class="row" id="modes"><button class="chip" data-mode="answer" data-i="mAnswer"></button><button class="chip" data-mode="level" data-i="mLevel"></button><button class="chip" data-mode="part" data-i="mPart"></button></div>
+      <p id="hint"></p><video id="video" autoplay muted playsinline></video><progress id="hold" max="1" value="0"></progress>
+    </div>
+    <p id="camMsg" role="status"></p>
+  </section>
+  <section><h2 data-i="board"></h2><div id="board" class="board"></div></section>
+  <section><h2 data-i="where"></h2>
+    <svg id="body" viewBox="0 0 300 380" role="group">
+      <g data-part="head"><circle cx="110" cy="45" r="32"/></g>
+      <g data-part="throat"><rect x="96" y="79" width="28" height="22" rx="6"/></g>
+      <g data-part="chest"><rect x="70" y="103" width="80" height="55" rx="16"/></g>
+      <g data-part="stomach"><rect x="74" y="161" width="72" height="62" rx="14"/></g>
+      <g data-part="arm"><rect x="38" y="105" width="28" height="125" rx="14"/><rect x="154" y="105" width="28" height="125" rx="14"/></g>
+      <g data-part="leg"><rect x="74" y="227" width="33" height="145" rx="15"/><rect x="113" y="227" width="33" height="145" rx="15"/></g>
+      <g data-part="back"><path d="M222 103h50q14 0 12 16l-8 100h-58l-8-100q-2-16 12-16z"/></g>
+    </svg>
+    <p id="backLabel" data-i="backHint"></p>
+  </section>
+  <section><h2 data-i="level"></h2><div id="levels" class="levels"></div></section>
+</div>
+<aside class="card msg" aria-live="polite">
+  <h2 data-i="msg"></h2><div id="message"></div>
+  <div class="row"><button class="chip" id="show" data-i="show"></button><button class="chip" id="clear" data-i="clear"></button></div>
+</aside>
+</div>
+</main>
+<dialog id="confirm" aria-labelledby="q"><p id="q" data-i="mean"></p><div id="preview" class="preview"></div>
+  <div class="row"><button class="big yes" id="yes" data-i="yes"></button><button class="big no" id="no" data-i="no"></button></div></dialog>
+<dialog id="full"><div id="fullBody"></div><button class="chip" id="fullClose" data-i="close"></button></dialog>
+<script type="module" src="js/communicate.js"></script>
+<script type="module" src="js/gestures.js"></script>
+</body>
+</html>
