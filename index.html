@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sehat Saathi</title>
+<style>
+:root{--bg:#f4f7f8;--ink:#12232b;--muted:#4b5f68;--teal:#0f766e;--line:#cfdadd;--red:#c62828;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1f;--ink:#e8f0f2;--muted:#a3b5bb;--teal:#4fd1c5;--line:#2a3d45;--card:#16262d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",sans-serif}
+[dir=rtl] body{line-height:2}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:1.4rem}
+header p{margin:0;color:var(--muted)}
+button,.btn{font:inherit;cursor:pointer;border-radius:6px;border:2px solid var(--teal);background:transparent;color:var(--ink);padding:8px 16px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main{max-width:960px;margin:0 auto;padding:24px}
+.sos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--red);color:#fff;border-radius:10px;padding:24px}
+.sos h2{margin:0 0 4px;font-size:1.6rem}
+.sos p{margin:0}
+.sos .btn{background:#fff;color:var(--red);border-color:#fff;font-weight:700;font-size:1.3rem;padding:14px 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.1rem}
+.card p{margin:0;color:var(--muted)}
+.card.main{border-color:var(--teal);border-width:2px}
+.status{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--teal)}
+footer{max-width:960px;margin:0 auto;padding:16px 24px 32px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 data-i="name">Sehat Saathi</h1>
+    <p data-i="tag"></p>
+  </div>
+  <button id="lang" aria-label="Change language">اردو</button>
+</header>
+<main>
+  <section class="sos" aria-labelledby="sosT">
+    <div>
+      <h2 id="sosT" data-i="sosT"></h2>
+      <p data-i="sosP"></p>
+    </div>
+    <a class="btn" href="tel:1122" data-i="sosB"></a>
+  </section>
+  <section class="grid" id="features"></section>
+</main>
+<footer data-i="note"></footer>
+<script>
+const T={
+en:{tag:"Say it without speaking. Get help fast. Keep your records.",sosT:"Emergency",sosP:"Tap to call Rescue 1122. Works on phones with a signal.",sosB:"Call 1122",lang:"اردو",
+note:"Sehat Saathi supports communication and first aid. It does not diagnose and does not replace a doctor.",
+f:[["Ishara Samjho","Show gestures or signs. The patient confirms, then the doctor sees the meaning.",1],
+["Emergency guide","Step-by-step first aid in text and voice, offline.",1],
+["Medical records","Photos of reports and prescriptions, shown oldest to newest.",1],
+["Doctor to patient","Ready questions shown as large text and pictures.",0],
+["Medicine check","Warns when two medicines share an ingredient.",0],
+["Physiotherapy","Camera counts reps and corrects arm movement.",0],
+["Medical card","A QR with blood group and allergies.",0]],s:["Planned","Next"]},
+ur:{tag:"بولے بغیر بات کہیں۔ فوری مدد لیں۔ اپنا ریکارڈ ساتھ رکھیں۔",sosT:"ایمرجنسی",sosP:"ریسکیو 1122 کو کال کرنے کے لیے دبائیں۔ سگنل والے فون پر چلتا ہے۔",sosB:"1122 کال کریں",lang:"English",
+note:"صحت ساتھی بات چیت اور ابتدائی طبی امداد میں مدد دیتی ہے۔ یہ تشخیص نہیں کرتی اور ڈاکٹر کا متبادل نہیں۔",
+f:[["اشارہ سمجھو","اشارے یا سائن دکھائیں۔ مریض تصدیق کرے، پھر ڈاکٹر مطلب دیکھے۔",1],
+["ایمرجنسی گائیڈ","قدم بہ قدم ابتدائی طبی امداد، تحریر اور آواز میں، آف لائن۔",1],
+["طبی ریکارڈ","رپورٹس اور نسخوں کی تصاویر، پرانی سے نئی ترتیب میں۔",1],
+["ڈاکٹر سے مریض","تیار سوالات بڑے متن اور تصاویر میں۔",0],
+["دوا کی جانچ","دو دواؤں میں ایک جیسا جز ہو تو خبردار کرتی ہے۔",0],
+["فزیوتھراپی","کیمرہ گنتی کرتا ہے اور بازو کی حرکت درست کرواتا ہے۔",0],
+["میڈیکل کارڈ","خون کے گروپ اور الرجی کا QR۔",0]],s:["منصوبہ","اگلا مرحلہ"]}};
+let L=localStorage.getItem("lang")||"en";
+function render(){
+  const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==="ur"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});
+  document.getElementById("lang").textContent=t.lang;
+  document.getElementById("features").innerHTML=t.f.map(f=>
+    `<article class="card${f[2]?" main":""}"><h3>${f[0]}</h3><p>${f[1]}</p><span class="status">${t.s[f[2]?1:0]}</span></article>`).join("");
+}
+document.getElementById("lang").onclick=()=>{L=L==="en"?"ur":"en";try{localStorage.setItem("lang",L)}catch(e){}render()};
+render();
+</script>
+</body>
+</html>
