@@ -36,3 +36,20 @@ Object.assign(S.ur, {
   loading: "کیمرہ شروع ہو رہا ہے…", camDenied: "کیمرہ بند ہے۔ براؤزر کی ترتیبات میں اجازت دیں یا نیچے تصاویر استعمال کریں۔",
   camFail: "اشارے شروع نہیں ہو سکے۔ نیچے تصاویر استعمال کریں۔"
 });
+// TODO: a doctor or nurse and a fluent Urdu speaker must check these questions.
+Object.assign(S.en, {
+  tabP: "Patient to doctor", tabD: "Doctor to patient", dLead: "Tap a question to show it large to the patient.",
+  customL: "Or type your own question", customB: "Show", speak: "🔊 Read aloud",
+  qs: { where: "Where does it hurt?", bad: "How bad is the pain?", long: "How long has it hurt?", kind: "Is the pain sharp or dull?",
+    dizzy: "Do you feel dizzy?", breathe: "Can you breathe easily?", vomit: "Have you vomited?", fever: "Do you have a fever?",
+    allergy: "Do you have any allergies?", meds: "Are you taking any medicine?", before: "Has this happened before?", illness: "Do you have diabetes, blood pressure or heart disease?" },
+  choices: { today: "Since today", days: "A few days", week: "A week or more", sharp: "Sharp", dull: "Dull", unsure: "Not sure" }
+});
+Object.assign(S.ur, {
+  tabP: "مریض سے ڈاکٹر", tabD: "ڈاکٹر سے مریض", dLead: "سوال دبائیں تاکہ مریض کو بڑے حروف میں دکھایا جائے۔",
+  customL: "یا اپنا سوال لکھیں", customB: "دکھائیں", speak: "🔊 سنائیں",
+  qs: { where: "درد کہاں ہے؟", bad: "درد کتنا زیادہ ہے؟", long: "درد کب سے ہے؟", kind: "درد تیز ہے یا ہلکا ہلکا؟",
+    dizzy: "کیا آپ کو چکر آ رہے ہیں؟", breathe: "کیا آپ آسانی سے سانس لے سکتے ہیں؟", vomit: "کیا آپ کو قے ہوئی ہے؟", fever: "کیا آپ کو بخار ہے؟",
+    allergy: "کیا آپ کو کوئی الرجی ہے؟", meds: "کیا آپ کوئی دوا لے رہے ہیں؟", before: "کیا ایسا پہلے بھی ہوا ہے؟", illness: "کیا آپ کو شوگر، بلڈ پریشر یا دل کی بیماری ہے؟" },
+  choices: { today: "آج سے", days: "چند دن سے", week: "ایک ہفتہ یا زیادہ", sharp: "تیز", dull: "ہلکا ہلکا", unsure: "معلوم نہیں" }
+});
