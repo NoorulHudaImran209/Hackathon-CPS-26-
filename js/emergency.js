@@ -33,6 +33,7 @@ function speak(d, l) {
   if (!synth) { $("vmsg").hidden = false; return; }
   if (synth.speaking) { synth.cancel(); return; }
   const code = l === "ur" ? "ur" : "en";
+  if (!synth.getVoices().length && !speak.waited) { speak.waited = true; synth.addEventListener("voiceschanged", () => speak(d, l), { once: true }); setTimeout(() => { if (!synth.getVoices().length) $("vmsg") && ($("vmsg").hidden = false); }, 1500); return; }
   const voice = synth.getVoices().find(v => v.lang.toLowerCase().startsWith(code));
   if (!voice) { $("vmsg").hidden = false; return; }
   $("vmsg").hidden = true;

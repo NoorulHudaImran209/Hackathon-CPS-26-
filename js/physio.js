@@ -1,129 +1,136 @@
-// Physiotherapy: counts assisted arm movements with the camera. Targets are set by a physiotherapist or caregiver.
-// Pose model runs locally (vendor/mediapipe, downloaded by get_mediapipe.py). Video is never saved or sent anywhere.
+// Physiotherapy: counts gentle, assisted arm movements using the pose model. Video never leaves the device.
 import { S, t, getLang, setLang } from "./i18n.js";
 import "./ui.js";
-import { dbAll, dbPut, dbClear } from "./db.js";
-import { angle3, elevation, progress, smoother, makeCounter } from "./rep.js";
+import { dbAll, dbPut } from "./db.js";
+import { EXERCISES, angleAt, makeCounter } from "./physio-rules.js";
 
-// metric: elbow = 3D angle at the elbow (shoulder-elbow-wrist); raise = arm elevation from straight down (frontal view).
-const EX = { elbow: { metric: "elbow", from: 160, to: 70 }, raise: { metric: "raise", from: 20, to: 90 } };
-Object.assign(S.en, { pyTitle: "Physiotherapy", pyLead: "Gentle seated arm exercises. The camera counts repetitions and guides the movement, with or without a helper moving the arm.", pyWarn: "Stop if there is pain, dizziness or anything unusual. The settings should come from the patient's physiotherapist.", setH: "Settings", setHint: "A physiotherapist or caregiver sets these. The app gives no medical advice.", exL: "Exercise", ex_elbow: "Elbow bend and straighten", ex_raise: "Arm raise to the side", left: "Left arm", right: "Right arm", fromE: "Rest angle (arm straight)", toE: "Target angle (arm bent)", fromR: "Rest angle (arm down)", toR: "Target angle (arm raised)", goalL: "Repetitions", voiceL: "Spoken prompts", tipsH: "For best results", tip1: "Sit facing the camera in good light, with shoulder, elbow and wrist in view.", tip2: "Use a plain background. Short sleeves or a close-fitting top help.", tip3: "Move slowly. For the arm raise, lift the arm out to the side.", tip4: "Not sure of the numbers? Press Measure range and move the arm as far as is comfortable.", liveH: "Live", camWhy: "The camera is used only to see your arm. Video stays on this device and is not saved.", camOn: "Start camera", camOff: "Close camera", angleL: "Angle", repsL: "Repetitions", count: "Start counting", measure: "Measure range", stop: "Stop and save", logH: "Session log", clearLog: "Clear log", loading: "Loading camera tools…", camErr: "Camera or tools not available. Check camera permission and that vendor/mediapipe has the model files.", noLog: "No sessions yet.", reps: "reps",
-  p_ready: "Camera is ready. Press Start counting.", p_lost: "I cannot see the arm clearly. Sit back a little so shoulder, elbow and wrist are in view.", p_start: "Move slowly towards the target.", p_reached: "Good. Now return slowly.", p_rep: "Repetition counted.", p_partial: "Not counted. Try to reach the target next time.", p_stall: "A little more.", p_done: "Well done! Set complete.", p_measure: "Move the arm slowly through its full comfortable range.", p_measured: "Range saved in the settings.", p_small: "The movement was too small to measure. Try again or ask the physiotherapist.", p_saved: "Session saved." });
-Object.assign(S.ur, { pyTitle: "فزیوتھراپی", pyLead: "بیٹھ کر بازو کی نرم ورزشیں۔ کیمرہ گنتی کرتا ہے اور حرکت میں رہنمائی دیتا ہے، چاہے مددگار بازو ہلائے یا خود۔", pyWarn: "درد، چکر یا کوئی غیر معمولی بات ہو تو رک جائیں۔ سیٹنگز مریض کے فزیوتھراپسٹ سے لی جائیں۔", setH: "سیٹنگز", setHint: "یہ فزیوتھراپسٹ یا نگہبان طے کرے۔ ایپ طبی مشورہ نہیں دیتی۔", exL: "ورزش", ex_elbow: "کہنی موڑنا اور سیدھا کرنا", ex_raise: "بازو سائیڈ میں اٹھانا", left: "بایاں بازو", right: "دایاں بازو", fromE: "شروعاتی زاویہ (بازو سیدھا)", toE: "ہدف کا زاویہ (بازو مڑا ہوا)", fromR: "شروعاتی زاویہ (بازو نیچے)", toR: "ہدف کا زاویہ (بازو اٹھا ہوا)", goalL: "تکرار", voiceL: "بولنے والی ہدایات", tipsH: "بہتر نتیجے کے لیے", tip1: "اچھی روشنی میں کیمرے کی طرف منہ کر کے بیٹھیں، کندھا، کہنی اور کلائی نظر آئیں۔", tip2: "سادہ پس منظر رکھیں۔ چھوٹی آستین یا جسم سے لگتی قمیض بہتر ہے۔", tip3: "آہستہ حرکت کریں۔ بازو اٹھانے میں اسے سائیڈ میں اوپر لے جائیں۔", tip4: "نمبروں کا پتا نہیں؟ رینج ناپیں دبائیں اور بازو کو آرام دہ حد تک ہلائیں۔", liveH: "لائیو", camWhy: "کیمرہ صرف آپ کا بازو دیکھنے کے لیے ہے۔ ویڈیو اسی ڈیوائس پر رہتی ہے اور محفوظ نہیں ہوتی۔", camOn: "کیمرہ شروع کریں", camOff: "کیمرہ بند کریں", angleL: "زاویہ", repsL: "تکرار", count: "گنتی شروع کریں", measure: "رینج ناپیں", stop: "رکیں اور محفوظ کریں", logH: "سیشن کا ریکارڈ", clearLog: "ریکارڈ صاف کریں", loading: "کیمرے کے ٹولز لوڈ ہو رہے ہیں…", camErr: "کیمرہ یا ٹولز دستیاب نہیں۔ کیمرے کی اجازت دیکھیں اور یہ بھی کہ vendor/mediapipe میں ماڈل فائلیں موجود ہیں۔", noLog: "ابھی کوئی سیشن نہیں۔", reps: "تکرار",
-  p_ready: "کیمرہ تیار ہے۔ گنتی شروع کریں دبائیں۔", p_lost: "بازو صاف نظر نہیں آ رہا۔ تھوڑا پیچھے بیٹھیں تاکہ کندھا، کہنی اور کلائی نظر آئیں۔", p_start: "آہستہ ہدف کی طرف جائیں۔", p_reached: "بہت خوب۔ اب آہستہ واپس آئیں۔", p_rep: "تکرار گن لی گئی۔", p_partial: "گنتی نہیں ہوئی۔ اگلی بار ہدف تک پہنچنے کی کوشش کریں۔", p_stall: "تھوڑا اور۔", p_done: "شاباش! سیٹ مکمل۔", p_measure: "بازو کو آہستہ آہستہ پوری آرام دہ حد تک ہلائیں۔", p_measured: "رینج سیٹنگز میں محفوظ ہو گئی۔", p_small: "حرکت ناپنے کے لیے بہت کم تھی۔ دوبارہ کوشش کریں یا فزیوتھراپسٹ سے پوچھیں۔", p_saved: "سیشن محفوظ ہو گیا۔" });
+Object.assign(S.en, { phTitle: "Physiotherapy", viewTip: "The angle is measured in the picture. Move the arm out to the side, or sit side-on, so the camera sees the whole bend.", phLead: "Gentle seated arm movements. A caregiver may help move the arm.", safety: "Stop if there is pain, dizziness or unusual symptoms.",
+  elbow: "Bend and straighten the elbow", raise: "Raise the arm to shoulder height", fromPhysio: "Settings should come from the patient’s physiotherapist. The numbers shown are only examples.",
+  side: "Which arm (patient’s own side)", left: "Left", right: "Right", from: "Start angle (degrees)", to: "Target angle (degrees)", reps: "Number of repetitions", voice: "Speak the prompts",
+  camWhy: "The camera is used only to see the arm movement. Video stays on this device and is not recorded.", start: "Turn on camera and start", stopBtn: "STOP", repsDone: "repetitions", angle: "angle",
+  loading: "Starting the camera…", badRange: "Start and target angle must be at least 20 degrees apart.", denied: "Camera permission was not given. Allow the camera in your browser’s site settings, then try again.", failed: "The camera could not start. Check that no other app is using it, then try again.",
+  noBody_elbow: "Sit so your shoulder, elbow and hand are all in view.", noBody_raise: "Sit back so your hip, shoulder and elbow are all in view.",
+  go_start_elbow: "Straighten the arm to begin", go_up_elbow: "Bend a little more", go_down_elbow: "Good, straighten slowly",
+  go_start_raise: "Lower the arm to begin", go_up_raise: "Raise a little more", go_down_raise: "Good, lower slowly",
+  finished: "All repetitions done. Well done.", logT: "Session log", noLog: "No sessions yet.", of: "of" });
+Object.assign(S.ur, { phTitle: "فزیوتھراپی", viewTip: "زاویہ تصویر میں ناپا جاتا ہے۔ بازو کو پہلو کی طرف ہلائیں یا ایک طرف منہ کر کے بیٹھیں تاکہ کیمرہ پوری حرکت دیکھ سکے۔", phLead: "بیٹھ کر بازو کی نرم ورزش۔ دیکھ بھال کرنے والا بازو ہلانے میں مدد کر سکتا ہے۔", safety: "درد، چکر یا کوئی غیر معمولی علامت ہو تو رک جائیں۔",
+  elbow: "کہنی موڑنا اور سیدھا کرنا", raise: "بازو کندھے کی اونچائی تک اٹھانا", fromPhysio: "یہ سیٹنگ مریض کے فزیوتھراپسٹ سے لیں۔ دکھائے گئے نمبر صرف مثال ہیں۔",
+  side: "کون سا بازو (مریض کا اپنا)", left: "بایاں", right: "دایاں", from: "ابتدائی زاویہ (ڈگری)", to: "ہدف کا زاویہ (ڈگری)", reps: "کتنی بار", voice: "ہدایات بول کر سنائیں",
+  camWhy: "کیمرہ صرف بازو کی حرکت دیکھنے کے لیے استعمال ہوتا ہے۔ ویڈیو اسی ڈیوائس پر رہتی ہے اور ریکارڈ نہیں ہوتی۔", start: "کیمرہ چلا کر شروع کریں", stopBtn: "رکیں", repsDone: "بار", angle: "زاویہ",
+  loading: "کیمرہ شروع ہو رہا ہے…", badRange: "ابتدائی اور ہدف کے زاویے میں کم از کم 20 ڈگری کا فرق ہو۔", denied: "کیمرے کی اجازت نہیں ملی۔ براؤزر کی سیٹنگ میں اجازت دے کر دوبارہ کوشش کریں۔", failed: "کیمرہ شروع نہیں ہو سکا۔ دیکھیں کہ کوئی اور ایپ اسے استعمال نہ کر رہی ہو۔",
+  noBody_elbow: "ایسے بیٹھیں کہ کندھا، کہنی اور ہاتھ نظر آئیں۔", noBody_raise: "ذرا پیچھے بیٹھیں تاکہ کولہا، کندھا اور کہنی نظر آئیں۔",
+  go_start_elbow: "شروع کرنے کے لیے بازو سیدھا کریں", go_up_elbow: "تھوڑا اور موڑیں", go_down_elbow: "شاباش، آہستہ سیدھا کریں",
+  go_start_raise: "شروع کرنے کے لیے بازو نیچے کریں", go_up_raise: "تھوڑا اور اٹھائیں", go_down_raise: "شاباش، آہستہ نیچے کریں",
+  finished: "تمام ورزش مکمل۔ شاباش۔", logT: "ورزش کا ریکارڈ", noLog: "ابھی کوئی ورزش نہیں۔", of: "میں سے" });
 
 const $ = id => document.getElementById(id);
 const base = new URL("../vendor/mediapipe/", import.meta.url).href;
-let pose, stream, raf, session = 0, mode = "idle", side = "left", lastT = -1, lost = 0, startedAt = 0, promptKey = "", lastSpoken = 0;
-let smooth = smoother(0.4), counter = makeCounter(), range = { min: 999, max: -999, until: 0 };
-const cfg = () => ({ ex: $("ex").value, from: +$("from").value, to: +$("to").value, goal: Math.max(1, +$("goal").value || 10) });
+let exercise = "elbow", poser, stream, raf = 0, run = 0, session = null, promptKey = "";
 
-// ---------- settings ----------
-function paintSettings() {
-  const cur = $("ex").value || "elbow";
-  $("ex").innerHTML = Object.keys(EX).map(k => `<option value="${k}">${t("ex_" + k)}</option>`).join(""); $("ex").value = cur;
-  $("sideL").textContent = t("left"); $("sideR").textContent = t("right");
-  const e = $("ex").value === "elbow"; $("fromL").textContent = t(e ? "fromE" : "fromR"); $("toL").textContent = t(e ? "toE" : "toR");
-  $("tips").innerHTML = [1, 2, 3, 4].map(n => `<li>${t("tip" + n)}</li>`).join("");
-}
-function defaults() { const d = EX[$("ex").value]; $("from").value = d.from; $("to").value = d.to; }
-const say = k => { promptKey = k; $("prompt").textContent = k ? t(k) : ""; };
-function speak(k) {
-  if (!$("voice").checked || !window.speechSynthesis || Date.now() - lastSpoken < 1500) return;
-  const code = getLang() === "ur" ? "ur" : "en", v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(code));
-  if (!v) return; lastSpoken = Date.now(); speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(t(k)); u.voice = v; u.lang = v.lang; speechSynthesis.speak(u);
-}
-const prompt = (k, voice = true) => { say(k); if (voice) speak(k); };
+// Animated stick figure for each exercise.
+const figure = k => `<svg viewBox="0 0 200 160" aria-hidden="true" direction="ltr" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="70" cy="34" r="16"/><path d="M70 56v56h44v38M70 112l-6 38M48 62v62h40" />
+  ${k === "elbow" ? '<path d="M70 62l46 20" stroke="var(--violet)"/><path class="arm elbow" d="M116 82l44 19" stroke="var(--neon2)"/>' : '<path class="arm raise" d="M70 62l14 40 8 30" stroke="var(--neon2)"/>'}</svg>`;
 
-// ---------- camera and pose ----------
-async function loadPose() {
-  if (pose) return;
-  const mp = await import(base + "vision_bundle.mjs"), files = await mp.FilesetResolver.forVisionTasks(base + "wasm");
-  pose = await mp.PoseLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: base + "pose_landmarker_lite.task" }, runningMode: "VIDEO", numPoses: 1,
-    minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
+// Caregiver settings are remembered per exercise on this device.
+const saved = k => { try { return JSON.parse(localStorage.getItem("physio-" + k)) || {}; } catch (e) { return {}; } };
+function fillForm() {
+  const v = { side: "left", from: EXERCISES[exercise].from, to: EXERCISES[exercise].to, reps: 5, voice: false, ...saved(exercise) };
+  ["side", "from", "to", "reps"].forEach(i => ($(i).value = v[i])); $("voice").checked = v.voice;
 }
-async function startCam() {
-  const mine = ++session; $("camOn").hidden = true; $("camMsg").textContent = t("loading");
+function paintExercises() {
+  $("exercises").innerHTML = Object.keys(EXERCISES).map(k => `<button type="button" class="ex" role="radio" aria-checked="${k === exercise}" data-k="${k}">${figure(k)}<span>${t(k)}</span></button>`).join("");
+  $("exercises").querySelectorAll(".ex").forEach(b => (b.onclick = () => { exercise = b.dataset.k; paintExercises(); fillForm(); }));
+}
+function say(key) {
+  if (key === promptKey) return;
+  promptKey = key; $("prompt").textContent = t(key);
+  const synth = window.speechSynthesis;
+  if (!session?.voice || !synth) return;
+  const voice = synth.getVoices().find(v => v.lang.toLowerCase().startsWith(getLang()));
+  if (!voice) return; // text stays on screen
+  synth.cancel(); const u = new SpeechSynthesisUtterance(t(key)); u.voice = voice; u.lang = voice.lang; synth.speak(u);
+}
+function stopCamera() {
+  run++; cancelAnimationFrame(raf);
+  stream?.getTracks().forEach(tr => tr.stop()); stream = null;
+  window.speechSynthesis?.cancel();
+}
+async function finish(message = "") {
+  stopCamera();
+  const s = session; session = null;
+  $("live").hidden = true; $("setup").hidden = false; $("err").textContent = message;
+  if (s?.count) { await dbPut("sessions", { date: new Date().toISOString(), exercise: s.exercise, side: s.side, reps: s.count, target: s.reps }); paintLog(); }
+}
+async function start(e) {
+  e.preventDefault();
+  const set = { side: $("side").value, from: +$("from").value, to: +$("to").value, reps: +$("reps").value, voice: $("voice").checked };
+  // Elbow bends (angle gets smaller), arm raise lifts (angle gets bigger). The numbers must go the right way.
+  const gap = (set.to - set.from) * Math.sign(EXERCISES[exercise].to - EXERCISES[exercise].from);
+  if (gap < 20) { $("err").textContent = t("badRange"); return; }
+  try { localStorage.setItem("physio-" + exercise, JSON.stringify(set)); } catch (x) {}
+  stopCamera(); const mine = run;
+  $("setup").hidden = true; $("live").hidden = false; $("err").textContent = "";
+  $("count").textContent = "0"; $("angle").textContent = "–"; $("fill").style.width = "0"; promptKey = ""; say("loading");
+  session = { ...set, exercise, count: 0 };
+  $("live").scrollIntoView(); // the STOP button must be on screen
   try {
-    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } });
-    if (mine !== session) return s.getTracks().forEach(x => x.stop());
-    stream = s; $("video").srcObject = s; await $("video").play(); await loadPose();
-    if (mine !== session) return;
-    $("camMsg").textContent = ""; $("camBox").hidden = false; $("camOff").hidden = false; mode = "idle"; lost = 0; smooth.reset(); prompt("p_ready", false); frame();
-  } catch (e) { console.warn(e); if (mine === session) { stopCam(); $("camMsg").textContent = t("camErr"); } }
-}
-function stopCam() {
-  session++; cancelAnimationFrame(raf); stream && stream.getTracks().forEach(x => x.stop()); stream = null; mode = "idle";
-  $("camBox").hidden = $("camOff").hidden = true; $("camOn").hidden = false; say("");
-}
-// The three landmarks needed for this exercise, or null if they are not clearly visible.
-function measure(c, lm, wl) {
-  const [s, e, w] = side === "left" ? [11, 13, 15] : [12, 14, 16], vis = i => (lm[i].visibility ?? 1) > 0.5;
-  if (!vis(s) || !vis(e)) return null;
-  if (EX[c.ex].metric === "elbow") return vis(w) ? angle3(wl[s], wl[e], wl[w]) : null;
-  const v = $("video"), px = i => ({ x: lm[i].x * v.videoWidth, y: lm[i].y * v.videoHeight });
-  return elevation(px(s), px(e));
-}
-function draw(lm, good) {
-  const cv = $("cv"), v = $("video"); cv.width = v.videoWidth; cv.height = v.videoHeight;
-  const g = cv.getContext("2d"); g.clearRect(0, 0, cv.width, cv.height);
-  if (!lm) return;
-  const ids = side === "left" ? [11, 13, 15] : [12, 14, 16], pts = ids.map(i => [lm[i].x * cv.width, lm[i].y * cv.height]);
-  g.lineWidth = 6; g.lineCap = "round"; g.strokeStyle = good ? "#2dffc4" : "#ff3d8b"; g.fillStyle = "#fff";
-  g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.stroke();
-  pts.forEach(p => { g.beginPath(); g.arc(p[0], p[1], 8, 0, 7); g.fill(); });
-}
-function frame() {
-  raf = requestAnimationFrame(frame);
-  const v = $("video"); if (v.readyState < 2 || v.currentTime === lastT) return; lastT = v.currentTime;
-  const res = pose.detectForVideo(v, performance.now()), lm = res.landmarks && res.landmarks[0], wl = res.worldLandmarks && res.worldLandmarks[0], c = cfg();
-  const a = lm && wl ? measure(c, lm, wl) : null;
-  if (a === null || !isFinite(a)) { draw(null); if (++lost > 20 && promptKey !== "p_lost") prompt("p_lost", false); if (lost > 45) smooth.reset(); return; }
-  if (lost > 20) say(mode === "counting" ? "p_start" : mode === "measuring" ? "p_measure" : "p_ready");
-  lost = 0;
-  const ang = smooth(a), p = progress(ang, c.from, c.to), now = performance.now();
-  $("angle").textContent = Math.round(ang) + "°";
-  $("fill").style.width = Math.max(0, Math.min(1, p)) * 100 + "%"; $("fill").classList.toggle("ok", p >= 0.9);
-  draw(lm, p >= 0.9);
-  if (mode === "measuring") {
-    range.min = Math.min(range.min, ang); range.max = Math.max(range.max, ang);
-    if (now > range.until) finishMeasure(c);
-  } else if (mode === "counting") {
-    const ev = counter.update(p, now);
-    if (ev) { $("reps").textContent = counter.reps; if (ev === "rep" && counter.reps >= c.goal) complete(); else prompt("p_" + ev, ev !== "start"); }
+    const s = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: "user" } });
+    if (mine !== run) return s.getTracks().forEach(tr => tr.stop());
+    stream = s; $("video").srcObject = s; await $("video").play();
+    if (!poser) {
+      const mp = await import(base + "vision_bundle.mjs");
+      const files = await mp.FilesetResolver.forVisionTasks(base + "wasm");
+      poser = await mp.PoseLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: base + "models/pose_landmarker_lite.task" }, runningMode: "VIDEO" });
+    }
+    if (mine !== run) return;
+    track(mine);
+  } catch (err) {
+    console.warn(err);
+    if (mine === run) finish(t(err.name === "NotAllowedError" ? "denied" : "failed"));
   }
 }
-function finishMeasure(c) {
-  mode = "idle"; const span = range.max - range.min;
-  if (span < 20) return prompt("p_small", false);
-  // Rest is the end of the range where this exercise starts, target is the other end, each pulled in slightly so it is reachable.
-  const r = x => Math.round(x), pad = span * 0.05;
-  if (c.ex === "elbow") { $("from").value = r(range.max - pad); $("to").value = r(range.min + pad); }
-  else { $("from").value = r(range.min + pad); $("to").value = r(range.max - pad); }
-  prompt("p_measured", false);
+function track(mine) {
+  const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
+  const step = makeCounter(session.from, session.to), ids = EXERCISES[session.exercise][session.side];
+  let last = 0, smooth = null;
+  const tick = now => {
+    if (mine !== run) return;
+    raf = requestAnimationFrame(tick);
+    if (now - last < 80 || video.readyState < 2) return;
+    last = now;
+    const w = video.videoWidth, h = video.videoHeight;
+    if (canvas.width !== w) { canvas.width = w; canvas.height = h; }
+    ctx.clearRect(0, 0, w, h);
+    const pose = poser.detectForVideo(video, now).landmarks[0];
+    const pts = pose && ids.map(i => pose[i]);
+    if (!pts || pts.some(p => (p.visibility ?? 1) < 0.5)) { smooth = null; $("angle").textContent = "–"; return say("noBody_" + session.exercise); }
+    const [a, b, c] = pts.map(p => ({ x: p.x * w, y: p.y * h }));
+    ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.strokeStyle = "#2dffc4"; ctx.fillStyle = "#ff3d8b";
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.stroke();
+    [a, b, c].forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 9, 0, 7); ctx.fill(); });
+    const raw = angleAt(a, b, c);
+    smooth = smooth === null ? raw : smooth * 0.6 + raw * 0.4; // removes camera jitter
+    const r = step(smooth);
+    $("angle").textContent = Math.round(smooth) + "°";
+    $("fill").style.width = r.progress * 100 + "%"; $("pbar").setAttribute("aria-valuenow", Math.round(r.progress * 100));
+    if (r.done) {
+      session.count = r.count; $("count").textContent = r.count;
+      $("count").classList.remove("bump"); void $("count").offsetWidth; $("count").classList.add("bump");
+      if (r.count >= session.reps) return finish(t("finished"));
+    }
+    say(`go_${r.stage}_${session.exercise}`);
+  };
+  raf = requestAnimationFrame(tick);
 }
-
-// ---------- session control ----------
-function startCounting() { counter.reset(); $("reps").textContent = 0; startedAt = Date.now(); mode = "counting"; prompt("p_start", false); }
-function startMeasure() { range = { min: 999, max: -999, until: performance.now() + 7000 }; mode = "measuring"; prompt("p_measure", false); }
-async function save() {
-  if (counter.reps < 1) return;
-  const c = cfg();
-  await dbPut("sessions", { date: new Date().toISOString(), exercise: c.ex, side, reps: counter.reps, goal: c.goal, seconds: Math.round((Date.now() - startedAt) / 1000) });
-  counter.reset(); await paintLog();
-}
-async function complete() { mode = "idle"; prompt("p_done"); await save(); }
-async function stopAndSave() { mode === "counting" && (await save()); stopCam(); }
 async function paintLog() {
-  const rows = (await dbAll("sessions")).sort((a, b) => b.date.localeCompare(a.date));
-  $("log").innerHTML = rows.length ? rows.map(r => `<div class="row"><b>${new Date(r.date).toLocaleString()}</b> · ${t("ex_" + r.exercise)} · ${t(r.side)} · ${r.reps}/${r.goal} ${t("reps")}</div>`).join("") : `<p class="hint">${t("noLog")}</p>`;
+  const rows = (await dbAll("sessions")).reverse();
+  $("log").innerHTML = rows.length
+    ? `<ul>${rows.map(r => `<li><strong>${new Date(r.date).toLocaleString(getLang() === "ur" ? "ur-PK" : "en-GB")}</strong><br>${t(r.exercise)} (${t(r.side)}): ${r.reps} ${t("of")} ${r.target}</li>`).join("")}</ul>`
+    : `<p class="hint">${t("noLog")}</p>`;
 }
-
-$("camOn").onclick = startCam; $("camOff").onclick = stopCam; $("count").onclick = startCounting; $("measure").onclick = startMeasure; $("stop").onclick = stopAndSave;
-$("ex").onchange = () => { defaults(); paintSettings(); smooth.reset(); };
-document.querySelectorAll("[data-side]").forEach(b => (b.onclick = () => { side = b.dataset.side; document.querySelectorAll("[data-side]").forEach(x => x.setAttribute("aria-pressed", x === b)); smooth.reset(); }));
-$("clearLog").onclick = async () => { await dbClear("sessions"); paintLog(); };
-document.addEventListener("visibilitychange", () => document.hidden && stream && stopCam());
-document.addEventListener("langchange", () => { paintSettings(); paintLog(); promptKey && say(promptKey); });
-$("ex").innerHTML = `<option value="elbow"></option>`; defaults(); setLang(getLang()); paintSettings(); paintLog();
+$("form").onsubmit = start;
+$("stop").onclick = () => finish();
+document.addEventListener("visibilitychange", () => document.hidden && session && finish());
+document.addEventListener("langchange", () => { paintExercises(); paintLog(); if (promptKey) $("prompt").textContent = t(promptKey); });
+setLang(getLang()); fillForm();

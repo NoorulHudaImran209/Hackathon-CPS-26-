@@ -3,51 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physiotherapy | Sehat Saathi</title>
+<title>Emergency guide | Sehat Saathi</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/physio.css">
+<link rel="stylesheet" href="css/emergency.css">
 </head>
 <body>
 <main>
-  <h1 data-i="pyTitle"></h1>
-  <p class="lede" data-i="pyLead"></p>
-  <p class="warn" data-i="pyWarn"></p>
-  <div class="layout">
-    <section class="card">
-      <h2 data-i="setH"></h2>
-      <p class="hint" data-i="setHint"></p>
-      <label><span data-i="exL"></span><select id="ex"></select></label>
-      <div class="sides" role="group"><button class="chip" id="sideL" data-side="left" aria-pressed="true"></button><button class="chip" id="sideR" data-side="right" aria-pressed="false"></button></div>
-      <div class="two">
-        <label><span id="fromL"></span><input id="from" type="number" inputmode="numeric" min="0" max="180"></label>
-        <label><span id="toL"></span><input id="to" type="number" inputmode="numeric" min="0" max="180"></label>
-      </div>
-      <label><span data-i="goalL"></span><input id="goal" type="number" inputmode="numeric" min="1" max="50" value="10"></label>
-      <label class="chk"><input id="voice" type="checkbox" checked><span data-i="voiceL"></span></label>
-      <h3 data-i="tipsH"></h3><ul class="tips" id="tips"></ul>
-    </section>
-
-    <section class="card live">
-      <h2 data-i="liveH"></h2>
-      <p class="hint" data-i="camWhy"></p>
-      <div class="bar"><button class="chip main" id="camOn" data-i="camOn"></button><button class="chip" id="camOff" data-i="camOff" hidden></button></div>
-      <div id="camBox" hidden>
-        <div class="vwrap"><video id="video" playsinline muted></video><canvas id="cv"></canvas></div>
-        <div class="stats"><div><small data-i="angleL"></small><b id="angle">–</b></div><div><small data-i="repsL"></small><b id="reps">0</b></div></div>
-        <div class="track" aria-hidden="true"><div id="fill"></div><i></i></div>
-        <p id="prompt" class="prompt" aria-live="polite"></p>
-        <div class="bar"><button class="chip main" id="count" data-i="count"></button><button class="chip" id="measure" data-i="measure"></button><button class="chip stop" id="stop" data-i="stop"></button></div>
-      </div>
-      <p class="msg" id="camMsg" role="status"></p>
-    </section>
-  </div>
-  <section class="card">
-    <h2 data-i="logH"></h2><div id="log"></div>
-    <div class="bar"><button class="chip" id="clearLog" data-i="clearLog"></button></div>
-  </section>
+  <h1 data-i="emTitle"></h1>
+  <p class="lede" data-i="emLead"></p>
+  <span class="offline" data-i="offline"></span>
+  <section class="topics" id="topics"></section>
+  <article id="panel" class="panel" hidden aria-live="polite"></article>
 </main>
-<script type="module" src="js/physio.js"></script>
+<script type="module" src="js/emergency.js"></script>
 </body>
 </html>

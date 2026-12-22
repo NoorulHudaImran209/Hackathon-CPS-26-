@@ -10,19 +10,19 @@ const I = {
 export const icons = I;
 const applyTheme = th => { document.documentElement.dataset.theme = th; try { localStorage.setItem("theme", th); } catch (e) {} };
 const saved = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
-applyTheme(saved);
+document.documentElement.dataset.theme = saved; // stored only when the user flips the switch
 
 document.body.insertAdjacentHTML("afterbegin", `<div class="bg-glow"></div>
 <header class="top"><a class="logo" href="index.html">${I.logo}<span data-i="name"></span></a>
-<div class="tools"><button class="chip" id="theme" aria-label="${t("theme")}"></button><button class="chip" id="lang"></button></div></header>`);
+<div class="tools"><button class="switch" id="theme" role="switch"><span class="sun">${I.sun}</span><span class="moon">${I.moon}</span><span class="knob"></span></button><button class="chip" id="lang"></button></div></header>`);
 document.body.insertAdjacentHTML("beforeend", `<footer data-i="note"></footer>
 <div class="sos"><button class="fam" id="famBtn">${I.users}<span class="txt" data-i="fam"></span></button>
 <a class="call" href="tel:1122">${I.phone}<span data-i="call"></span></a></div>
 <dialog id="famDlg"><h3 data-i="famT"></h3><p data-i="famH"></p><div id="famList"></div>
-<div style="display:flex;gap:8px"><button class="chip" id="famSave" data-i="save"></button><button class="chip" id="famClose" data-i="close"></button></div></dialog>`);
+<p class="numbers" data-i="others"></p><div style="display:flex;gap:8px"><button class="chip" id="famSave" data-i="uiSave"></button><button class="chip" id="famClose" data-i="uiClose"></button></div></dialog>`);
 
 const themeBtn = document.getElementById("theme");
-const paintTheme = () => { themeBtn.innerHTML = document.documentElement.dataset.theme === "dark" ? I.sun : I.moon; themeBtn.setAttribute("aria-label", t("theme")); };
+const paintTheme = () => { const dark = document.documentElement.dataset.theme === "dark"; themeBtn.setAttribute("aria-checked", dark); themeBtn.setAttribute("aria-label", t("dark")); };
 themeBtn.onclick = () => { applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); paintTheme(); };
 document.getElementById("lang").onclick = () => setLang(getLang() === "en" ? "ur" : "en");
 
@@ -41,4 +41,8 @@ document.getElementById("famSave").onclick = () => {
 };
 document.addEventListener("langchange", () => { document.getElementById("lang").textContent = t("lang"); paintTheme(); });
 setLang(getLang()); paintTheme();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Ask the worker to finish saving the camera and text-reading files for offline use.
+  navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage("save-heavy"));
+}

@@ -3,49 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sehat Saathi</title>
-<meta name="theme-color" content="#070d1a">
+<title>Physiotherapy | Sehat Saathi</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/physio.css">
 </head>
 <body>
 <main>
-  <section class="hero">
-    <div>
-      <h1><span id="h1a" data-i="h1a"></span><br><span style="-webkit-text-fill-color:var(--ink)" data-i="h1b"></span></h1>
-      <p data-i="lead"></p>
-    </div>
-    <!-- Hero art: a heart with a live heartbeat line and floating hands -->
-    <svg class="art" viewBox="0 0 400 340" role="img" aria-label="Heart with heartbeat line">
-      <circle cx="200" cy="170" r="150" fill="var(--neon)" opacity=".12"/>
-      <g class="float"><path class="beat" d="M200 290S60 205 60 118a68 68 0 0 1 140-22 68 68 0 0 1 140 22c0 87-140 172-140 172z" fill="#ff2d75"/></g>
-      <path class="ecg" d="M40 175h90l22-52 34 100 26-70 20 22h128"/>
-      <g class="float" style="animation-delay:-2s" fill="var(--neon)"><circle cx="48" cy="70" r="9"/><circle cx="355" cy="60" r="6"/><circle cx="345" cy="270" r="11"/></g>
-    </svg>
+  <h1 data-i="phTitle"></h1>
+  <p class="lede" data-i="phLead"></p>
+  <p class="safety" data-i="safety"></p>
+
+  <section id="setup">
+    <div class="exercises" id="exercises" role="radiogroup"></div>
+    <form class="settings card" id="form">
+      <p class="hint" data-i="fromPhysio"></p>
+      <label><span data-i="side"></span><select id="side"><option value="left" data-i="left"></option><option value="right" data-i="right"></option></select></label>
+      <label><span data-i="from"></span><input id="from" type="number" min="0" max="180" required></label>
+      <label><span data-i="to"></span><input id="to" type="number" min="0" max="180" required></label>
+      <label><span data-i="reps"></span><input id="reps" type="number" min="1" max="50" required></label>
+      <label class="check"><input id="voice" type="checkbox"><span data-i="voice"></span></label>
+      <p class="hint" data-i="viewTip"></p>
+      <p data-i="camWhy"></p>
+      <button class="chip main" data-i="start"></button>
+      <p id="err" class="msg" role="status"></p>
+    </form>
   </section>
-  <section class="grid" id="features"></section>
+
+  <section id="live" hidden>
+    <button class="stop" id="stop" data-i="stopBtn"></button>
+    <p id="prompt" class="prompt" role="status"></p>
+    <div class="bar-outer" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pbar"><i id="fill"></i></div>
+    <div class="stats">
+      <p><strong id="count">0</strong><span data-i="repsDone"></span></p>
+      <p><strong id="angle">–</strong><span data-i="angle"></span></p>
+    </div>
+    <div class="stage"><video id="video" playsinline muted></video><canvas id="overlay"></canvas></div>
+  </section>
+
+  <section class="log">
+    <h2 data-i="logT"></h2>
+    <div id="log"></div>
+  </section>
 </main>
-<script type="module">
-import { icons } from "./js/ui.js";
-import { t } from "./js/i18n.js";
-const s = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const IC = [ // one icon per feature, same order as the text in i18n.js
-  s('<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v7M10 10.500V6a2 2 0 0 0-4 0v8l-1.700-1.700a2 2 0 0 0-3 2.600L6 21h9a6 6 0 0 0 6-6v-4a2 2 0 0 0-3 0"/>'),
-  s('<path d="M12 3l9 16H3zM12 10v4M12 17h.01"/>'),
-  s('<path d="M4 4h12l4 4v12H4zM8 12h8M8 16h8M8 8h4"/>'),
-  s('<path d="M21 12a8 8 0 0 1-11.500 7.200L3 21l1.800-6.500A8 8 0 1 1 21 12z"/>'),
-  s('<path d="M10.500 20.500a5 5 0 0 1-7-7l9-9a5 5 0 0 1 7 7zM8.500 8.500l7 7"/>'),
-  s('<circle cx="12" cy="5" r="2.500"/><path d="M12 8v6M12 14l-4 7M12 14l4 7M6 11l6-3 6 3"/>'),
-  s('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M17 21h3"/>')
-];
-// Which feature cards already have a page. Add medicine.html and card.html here when Stage 6 is added.
-const LINK = ["communicate.html", "emergency.html", "records.html", "communicate.html", null, "physio.html", null];
-function paint() {
-  document.getElementById("features").innerHTML = t("f").map((f, i) =>
-    (LINK[i] ? `<a class="card" href="${LINK[i]}" style="text-decoration:none"><div class="ico">${IC[i]}</div><h3>${f[0]}</h3><p>${f[1]}</p><span class="badge">${t("ready")}</span></a>` : `<article class="card"><div class="ico">${IC[i]}</div><h3>${f[0]}</h3><p>${f[1]}</p><span class="badge">${t("soon")}</span></article>`)).join("");
-}
-paint(); document.addEventListener("langchange", paint);
-</script>
+<script type="module" src="js/physio.js"></script>
 </body>
 </html>

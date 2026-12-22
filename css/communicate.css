@@ -1,49 +1,64 @@
-.lead{color:var(--muted)}
-.work{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
-section{margin-bottom:36px}
-section h2,.msg h2{font-size:1.35rem;margin-bottom:14px}
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
-.tile,.lv{font:700 1rem "Atkinson","NastaliqLocal";color:var(--ink);background:var(--bg2);border:2px solid var(--line);border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:14px 6px;transition:transform .15s,box-shadow .2s}
-.tile span{font-size:2.8rem;line-height:1.3}
-.tile:hover,.lv:hover{border-color:var(--neon);box-shadow:var(--glow)}
-.tile:active,.lv:active{transform:scale(.93)}
-.bodymap{display:block;width:100%;max-width:340px;margin:auto}
-.bodymap g{fill:var(--bg2);stroke:var(--accent);stroke-width:2.5;cursor:pointer;transition:fill .2s}
-.bodymap g:hover,.bodymap g:focus-visible{fill:color-mix(in srgb,var(--neon) 40%,var(--bg2));outline:none;stroke-width:4}
-.bodymap g.on{fill:var(--neon2);stroke:var(--neon2);filter:drop-shadow(0 0 8px var(--neon2))}
-#backLabel{text-align:center;color:var(--muted);font-size:.9rem}
-.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.lv span{font-size:1.8rem}
-.lv1,.lv2{border-bottom:6px solid var(--neon)}.lv3{border-bottom:6px solid #ffb300}.lv4,.lv5{border-bottom:6px solid var(--neon2)}
-.msg{position:sticky;top:90px}
-.msg:hover{transform:none}
-.msg ul{list-style:none;padding:0}
-.msg li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);animation:pop .3s ease-out}
-.msg li span{font-size:1.8rem}.msg li div{flex:1}
-small{display:block;color:var(--muted)}
-.empty{margin:12px 0 20px!important}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.chip:disabled{opacity:.45;pointer-events:none}
-.preview{text-align:center;font-size:1.5rem}
-.preview span{display:block;font-size:5rem;animation:pop .35s ease-out}
-.big{flex:1;min-height:72px;border:0;border-radius:18px;font:800 1.5rem "Bricolage","NastaliqLocal";cursor:pointer}
-.yes{background:var(--neon);color:#04211a}.no{background:var(--neon2);color:#fff}
-#full{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;overflow:auto}
-.line{display:flex;gap:20px;align-items:center;padding:16px 0;border-bottom:2px solid var(--line)}
-.line>span{font-size:4rem}.line div{flex:1}
-.line b{display:block;font-size:clamp(1.6rem,5vw,3rem)}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
-@media(max-width:760px){.work{grid-template-columns:1fr}.msg{position:static}}
-#video{display:block;width:100%;max-width:480px;border-radius:var(--r);border:2px solid var(--neon);box-shadow:var(--glow);transform:scaleX(-1)}
-progress{width:100%;max-width:480px;height:14px;accent-color:var(--neon2)}
-[data-mode][aria-pressed=true]{background:var(--neon);color:#04211a;border-color:var(--neon)}
-[hidden]{display:none!important}
-#tabs{margin-bottom:24px}
-[data-tab][aria-pressed=true]{background:var(--neon);color:#04211a;border-color:var(--neon)}
-.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:24px}
-#custom{flex:1;min-width:200px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}
-#qDlg{max-width:760px;width:94vw;text-align:center}
-#qText h2{font-size:clamp(1.6rem,5vw,2.8rem);margin:8px 0 16px;line-height:1.7}
-.qicon{font-size:4rem;animation:pop .35s ease-out}
-#answers{margin:18px 0}
-#answers .tile{font-size:1.4rem;min-height:80px;justify-content:center}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800}
+main h2{font-size:1.15rem}
+.lede,.hint{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.tabs,.modes,.bar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chip[aria-selected=true],.chip[aria-pressed=true],.chip.main{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.pictos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.picto{--tone:var(--neon);display:grid;justify-items:center;gap:6px;padding:14px 8px;min-height:140px;border-radius:22px;border:2px solid color-mix(in srgb,var(--tone) 55%,transparent);background:color-mix(in srgb,var(--tone) 11%,var(--bg2));color:var(--ink);font:700 1.05rem "Readex","NastaliqLocal",sans-serif;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.picto:hover{box-shadow:0 0 22px color-mix(in srgb,var(--tone) 55%,transparent);transform:translateY(-3px)}
+.picto:active{transform:scale(.95)}
+.picto svg{width:68px;height:68px}
+.picto:hover .move,.what .move{animation:nudge 1s ease-in-out infinite}
+.move{transform-box:fill-box;transform-origin:center}
+@keyframes nudge{50%{transform:translateY(-4px) scale(1.06)}}
+/* body map */
+.mapwrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.bodysvg{width:min(100%,300px);height:auto}
+.zone{fill:var(--bg2);stroke:var(--accent);stroke-width:2;cursor:pointer;transition:fill .2s}
+.zone:hover,.zone:focus-visible{fill:color-mix(in srgb,var(--neon2) 45%,var(--bg2))}
+.zone.on{fill:var(--neon2)}
+.side{fill:var(--muted);font:700 11px "Readex","NastaliqLocal",sans-serif}
+.areas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale button{min-height:84px;border-radius:18px;border:2px solid var(--tone);background:var(--bg2);color:var(--ink);font:800 1.5rem "Unbounded",sans-serif;cursor:pointer;display:grid;place-items:center}
+.scale svg{width:34px;height:34px}
+/* camera */
+.ask{max-width:520px}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:2px solid var(--neon);box-shadow:var(--glow);background:#000;margin-bottom:12px;direction:ltr}
+.stage video,.stage canvas{display:block;width:100%;transform:scaleX(-1)}
+.stage canvas{position:absolute;inset:0;height:100%}
+.seen{position:absolute;left:12px;bottom:12px;right:12px;padding:10px 14px;border-radius:14px;background:rgba(7,13,26,.82);color:#fff;font-weight:700}
+.seen i{display:block;height:6px;border-radius:9px;background:#2dffc4;margin-top:8px;transition:width .1s linear}
+.msg{color:var(--neon2);font-weight:700}
+/* message for the doctor */
+.message{border:2px solid var(--violet);border-radius:22px;background:var(--bg2);padding:20px;position:sticky;top:90px}
+@media(max-width:820px){.message{position:static}}
+.message ul{list-style:none;padding:0;margin:12px 0}
+.message li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
+.message li svg,.message li .n{width:40px;height:40px;flex:none}
+.message li span.t{flex:1}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+.n{display:grid;place-items:center;border-radius:50%;background:var(--neon2);color:#fff;font:800 1.2rem "Unbounded",sans-serif}
+.x{min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font-size:1.4rem;cursor:pointer}
+.urgent{display:block;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--neon2) 18%,transparent);font-weight:700;margin-bottom:8px}
+/* confirm step */
+dialog#confirm{max-width:460px;text-align:center;border-width:2px}
+dialog#confirm[open]{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.what{font-size:1.5rem;font-weight:700;margin:18px 0}
+.what svg,.what .n{width:110px;height:110px;margin:0 auto 8px;font-size:3rem}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yn button{min-height:80px;border-radius:20px;border:0;font:800 1.6rem "Unbounded","Gulzar",sans-serif;cursor:pointer}
+.yes{background:#00e58f;color:#04261a}.no{background:#ff3d8b;color:#21000d}
+dialog.full{max-width:100vw;width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;overflow:auto;padding:24px clamp(16px,6vw,80px)}
+.full li{display:flex;gap:20px;align-items:center;font-size:clamp(1.5rem,4vw,2.6rem);font-weight:700;padding:16px 0;border-bottom:2px solid var(--line)}
+.full ul{list-style:none;padding:0}
+.full li svg,.full li .n{width:80px;height:80px;flex:none}
+.full small{display:block;font-size:.6em;color:var(--muted)}
+.demo{width:100%;max-width:420px;border-radius:16px;border:2px solid var(--violet);margin-top:8px}
+.status{font:700 1.4rem "Readex","NastaliqLocal",sans-serif;text-align:center}
+.picto small{font-size:.85rem;font-weight:700;color:var(--muted)}
+.picto small.good{color:var(--accent)}
+.chip:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
