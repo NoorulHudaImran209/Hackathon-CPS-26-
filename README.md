@@ -1,6 +1,6 @@
 # Sehat Saathi (صحت ساتھی)
 
-**Jo bol nahi sakta, us ki awaaz. / A voice for those who cannot speak.**
+
 
 Built for the **CPS'26 Hackathon**, domain: **MedTech, Health and Wellbeing**.
 
