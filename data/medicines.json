@@ -1,0 +1,12 @@
+[
+  { "brand": "Panadol", "ing": ["paracetamol"], "cls": "Pain / fever" },
+  { "brand": "Calpol", "ing": ["paracetamol"], "cls": "Pain / fever" },
+  { "brand": "Brufen", "ing": ["ibuprofen"], "cls": "NSAID" },
+  { "brand": "Arinac", "ing": ["ibuprofen", "pseudoephedrine"], "cls": "NSAID + decongestant" },
+  { "brand": "Disprin", "ing": ["aspirin"], "cls": "NSAID" },
+  { "brand": "Ponstan", "ing": ["mefenamic acid"], "cls": "NSAID" },
+  { "brand": "Voltral", "ing": ["diclofenac"], "cls": "NSAID" },
+  { "brand": "Risek", "ing": ["omeprazole"], "cls": "Acid reducer" },
+  { "brand": "Augmentin", "ing": ["amoxicillin", "clavulanic acid"], "cls": "Antibiotic" },
+  { "brand": "Flagyl", "ing": ["metronidazole"], "cls": "Antibiotic" }
+]
