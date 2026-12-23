@@ -3,21 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emergency guide | Sehat Saathi</title>
+<title>Physiotherapy | Sehat Saathi</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/emergency.css">
+<link rel="stylesheet" href="css/physio.css">
 </head>
 <body>
 <main>
-  <h1 data-i="emTitle"></h1>
-  <p class="lede" data-i="emLead"></p>
-  <span class="offline" data-i="offline"></span>
-  <section class="topics" id="topics"></section>
-  <article id="panel" class="panel" hidden aria-live="polite"></article>
+  <h1 data-i="phTitle"></h1>
+  <p class="lede" data-i="phLead"></p>
+  <p class="safety" data-i="safety"></p>
+
+  <section id="setup">
+    <div class="exercises" id="exercises" role="radiogroup"></div>
+    <form class="settings card" id="form">
+      <p class="hint" data-i="fromPhysio"></p>
+      <label><span data-i="side"></span><select id="side"><option value="left" data-i="left"></option><option value="right" data-i="right"></option></select></label>
+      <label><span data-i="from"></span><input id="from" type="number" min="0" max="180" required></label>
+      <label><span data-i="to"></span><input id="to" type="number" min="0" max="180" required></label>
+      <label><span data-i="reps"></span><input id="reps" type="number" min="1" max="50" required></label>
+      <label class="check"><input id="voice" type="checkbox"><span data-i="voice"></span></label>
+      <p class="hint" data-i="viewTip"></p>
+      <p data-i="camWhy"></p>
+      <button class="chip main" data-i="start"></button>
+      <p id="err" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="live" hidden>
+    <button class="stop" id="stop" data-i="stopBtn"></button>
+    <p id="prompt" class="prompt" role="status"></p>
+    <div class="bar-outer" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pbar"><i id="fill"></i></div>
+    <div class="stats">
+      <p><strong id="count">0</strong><span data-i="repsDone"></span></p>
+      <p><strong id="angle">–</strong><span data-i="angle"></span></p>
+    </div>
+    <div class="stage"><video id="video" playsinline muted></video><canvas id="overlay"></canvas></div>
+  </section>
+
+  <section class="log">
+    <h2 data-i="logT"></h2>
+    <div id="log"></div>
+  </section>
 </main>
-<script type="module" src="js/emergency.js"></script>
+<script type="module" src="js/physio.js"></script>
 </body>
 </html>
