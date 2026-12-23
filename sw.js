@@ -1,6 +1,6 @@
 // Offline support. App files: network first, so new uploads show without any manual reset.
 // Big library files in /vendor: cache first. Change VENDOR only when a vendor file changes.
-const APP = "sehat-app-v9", VENDOR = "sehat-vendor-v2";
+const APP = "sehat-app-v10", VENDOR = "sehat-vendor-v3";
 const PAGES = [
   "./", "index.html", "emergency.html", "records.html", "communicate.html", "medicine.html", "physio.html", "card.html",
   "manifest.json", "assets/icon.svg",
@@ -15,7 +15,7 @@ const FONTS = ["unbounded-latin-600-normal", "unbounded-latin-800-normal", "read
 const HEAVY = [
   "vendor/qrcode.js",
   "vendor/mediapipe/vision_bundle.mjs", "vendor/mediapipe/wasm/vision_wasm_internal.js", "vendor/mediapipe/wasm/vision_wasm_internal.wasm",
-  "vendor/mediapipe/models/gesture_recognizer.task", "vendor/mediapipe/models/pose_landmarker_lite.task",
+  "vendor/mediapipe/gesture_recognizer.task", "vendor/mediapipe/pose_landmarker_lite.task",
   "vendor/tesseract/tesseract.min.js", "vendor/tesseract/worker.min.js", "vendor/tesseract/tesseract-core-simd-lstm.wasm.js",
   "vendor/tesseract/lang/eng.traineddata.gz", "vendor/tesseract/lang/urd.traineddata.gz",
   ...["pain", "water", "doctor", "medicine", "help"].map(n => `assets/signs/${n}.mp4`)
