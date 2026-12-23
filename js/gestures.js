@@ -9,7 +9,7 @@ export async function loadModels(numHands = 1) {
   if (recognizer && poser) { await recognizer.setOptions({ numHands }); return { recognizer, poser }; }
   const mp = await import(base + "vision_bundle.mjs");
   const files = await mp.FilesetResolver.forVisionTasks(base + "wasm");
-  const opts = name => ({ baseOptions: { modelAssetPath: base + "models/" + name }, runningMode: "VIDEO" });
+ const opts = name => ({ baseOptions: { modelAssetPath: base + name }, runningMode: "VIDEO" });
   recognizer = await mp.GestureRecognizer.createFromOptions(files, { ...opts("gesture_recognizer.task"), numHands });
   poser = await mp.PoseLandmarker.createFromOptions(files, opts("pose_landmarker_lite.task"));
   return { recognizer, poser };
