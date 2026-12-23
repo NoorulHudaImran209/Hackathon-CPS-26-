@@ -81,7 +81,7 @@ async function start(e) {
     if (!poser) {
       const mp = await import(base + "vision_bundle.mjs");
       const files = await mp.FilesetResolver.forVisionTasks(base + "wasm");
-     poser = await mp.PoseLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: base + "pose_landmarker_lite.task" }, runningMode: "VIDEO" });
+      poser = await mp.PoseLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: base + "pose_landmarker_lite.task" }, runningMode: "VIDEO" });
     }
     if (mine !== run) return;
     track(mine);
